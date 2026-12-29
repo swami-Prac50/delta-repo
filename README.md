@@ -1,2 +1,2 @@
 # delta-repo
-This is practice repo for git/github
+This is practice repo for git/github.
