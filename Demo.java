@@ -1,6 +1,9 @@
 public class Demo{
     public static void main(String args[]){
-        System.out.println(binSearch(new int[]{12,15,24,26,46,48,60,87,99}, 60));
+        int arr[]={15,26,24,12,60,48,46,99,87};
+        printArr(arr);
+        bblSort(arr);
+        printArr(arr);
     }
     private static int binSearch(int[] arr, int key){
         int l=0;
@@ -15,5 +18,21 @@ public class Demo{
             }
         }
         return -1;
+    }
+    private static void bblSort(int[] arr){
+        for(int end=arr.length-1; end>0; end--){
+            for(int strt=0; strt<end; strt++){
+                if(arr[strt]>arr[end]){
+                    int temp=arr[strt];
+                    arr[strt]=arr[end];
+                    arr[end]=temp;
+                }
+            }
+        }
+    }
+    private static void printArr(int arr[]){
+        for(int i=0; i<arr.length; i++){
+            System.out.print(arr[i]+" ");
+        }System.out.println();
     }
 }
