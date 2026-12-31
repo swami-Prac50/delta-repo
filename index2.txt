@@ -1,0 +1,2 @@
+This is Bindex file created in Bbranch on local machine.
+This file is renamed as index2 after merge on local machine.
