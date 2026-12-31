@@ -2,8 +2,15 @@ public class Demo{
     public static void main(String args[]){
         int arr[]={15,26,24,12,60,48,46,99,87};
         printArr(arr);
-        mergeSort(arr,0,arr.length-1);
+        quickSort(arr,0,arr.length-1);
         printArr(arr);
+    }
+    // O(n log n)
+    private static void quickSort(int arr[], int si, int ei){
+        if(si>=ei) return ;
+        int piv=partition(arr,si, ei);
+        quickSort(arr,si,piv-1);
+        quickSort(arr, piv+1, ei);
     }
     // O(n log n)
     private static void mergeSort(int arr[],int si, int ei){
@@ -100,5 +107,22 @@ public class Demo{
         for(int i=0; i<temp.length; i++){
             arr[si+i]=temp[i];
         }
+    }
+    private static int partition(int[] arr,int si,int ei){
+        int pivote=arr[ei];
+        int k=si-1;
+        for(int i=si; i<ei; i++){
+            if(arr[i]<=pivote){
+                k++;
+                int temp=arr[k];
+                arr[k]=arr[i];
+                arr[i]=temp;
+            }
+        }
+        k++;
+        int temp=arr[k];
+        arr[k]=arr[ei];
+        arr[ei]=temp;
+        return k;
     }
 }
