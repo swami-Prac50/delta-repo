@@ -2,8 +2,16 @@ public class Demo{
     public static void main(String args[]){
         int arr[]={15,26,24,12,60,48,46,99,87};
         printArr(arr);
-        selectionSort(arr);
+        mergeSort(arr,0,arr.length-1);
         printArr(arr);
+    }
+    // O(n log n)
+    private static void mergeSort(int arr[],int si, int ei){
+        if(si>=ei) return;
+        int mid=(si+ei)/2;
+        mergeSort(arr,si,mid);
+        mergeSort(arr,mid+1,ei);
+        merger(arr,si,mid,ei);
     }
     // O(n^2)
     private static void selectionSort(int arr[]){
@@ -60,5 +68,37 @@ public class Demo{
         for(int i=0; i<arr.length; i++){
             System.out.print(arr[i]+" ");
         }System.out.println();
+    }
+    private static void merger(int arr[],int si,int mid, int ei){
+        int temp[]= new int[(ei-si)+1];
+        int li=si;
+        int ri=mid+1;
+        int k=0;
+        while(li<=mid && ri<=ei){
+            if(arr[li]<=arr[ri]){
+                temp[k]=arr[li];
+                li++;
+            }else{
+                temp[k]=arr[ri];
+                ri++;
+            }
+            k++;
+        }
+        // Copy remaining from left half
+        while(li<=mid){
+            temp[k]=arr[li];
+            k++;
+            li++;
+        }
+        // copy remaining from right half
+        while(ri<=ei){
+            temp[k]=arr[ri];
+            k++;
+            ri++;
+        }
+        // put back on to original array in sorted order
+        for(int i=0; i<temp.length; i++){
+            arr[si+i]=temp[i];
+        }
     }
 }
