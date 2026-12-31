@@ -1,2 +1,2 @@
-This is index file created inside local git clone
+This is index file created inside local git clone, main branch.
 This line is added from remote repo (git hub).
