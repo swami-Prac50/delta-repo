@@ -5,6 +5,28 @@ public class Demo{
         bblSort(arr);
         printArr(arr);
     }
+    private static void insertionSort(int arr[]){
+        for(int i=1; i<arr.length; i++){
+            int curr=arr[i];
+            int prev=i-1;
+            while(prev >=0 && arr[prev]>curr){
+                arr[prev+1]=arr[prev];
+                prev--;
+            }
+            arr[prev+1]=curr;
+        }
+    }
+    private static void bblSort(int[] arr){
+        for(int end=arr.length-1; end>0; end--){
+            for(int strt=0; strt<end; strt++){
+                if(arr[strt]>arr[end]){
+                    int temp=arr[strt];
+                    arr[strt]=arr[end];
+                    arr[end]=temp;
+                }
+            }
+        }
+    }
     private static int binSearch(int[] arr, int key){
         int l=0;
         int r=arr.length-1;
@@ -18,17 +40,6 @@ public class Demo{
             }
         }
         return -1;
-    }
-    private static void bblSort(int[] arr){
-        for(int end=arr.length-1; end>0; end--){
-            for(int strt=0; strt<end; strt++){
-                if(arr[strt]>arr[end]){
-                    int temp=arr[strt];
-                    arr[strt]=arr[end];
-                    arr[end]=temp;
-                }
-            }
-        }
     }
     private static void printArr(int arr[]){
         for(int i=0; i<arr.length; i++){
